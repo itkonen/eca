@@ -13,6 +13,85 @@
       "description": "JSON Schema reference for editor validation support.",
       "markdownDescription": "JSON Schema reference for editor validation support."
     },
+    "baseConfigs": {
+      "type": "array",
+      "description": "Shared configs, e.g. a company's providers and MCP servers, fetched from HTTPS URLs (plain HTTP only from localhost) or files in git repositories and deep merged right above the built-in defaults, so every other config source overrides them. Each one's last good copy is used when a fetch fails, and it's fetched again hourly. Lists from several sources add up.",
+      "markdownDescription": "Shared configs, e.g. a company's providers and MCP servers, fetched from HTTPS URLs (plain HTTP only from `localhost`) or files in git repositories and deep merged right above the built-in defaults, so every other config source overrides them.\n\nEach one's last good copy is used when a fetch fails (e.g. off VPN), and it's fetched again hourly. Lists from several sources add up; a base config's own `baseConfigs` is ignored. Only list configs you trust: they can add MCP servers, hooks and `${cmd:...}` commands.",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "The base config's URL."
+          },
+          {
+            "type": "object",
+            "description": "A base config's URL, with the headers to fetch it with.",
+            "properties": {
+              "url": {
+                "type": "string",
+                "description": "The base config's URL."
+              },
+              "headers": {
+                "type": "object",
+                "description": "Headers to fetch it with, e.g. an Authorization token. Values support dynamic strings like ${cmd:...}.",
+                "markdownDescription": "Headers to fetch it with, e.g. an `Authorization` token. Values support dynamic strings like `${cmd:...}`.",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "A base config in a git repository, fetched with git and the machine's credentials, e.g. its SSH keys.",
+            "properties": {
+              "git": {
+                "type": "string",
+                "description": "The git repository, as you'd clone it: over ssh, https or a local path, e.g. git@github.com:my-org/eca-config.git.",
+                "markdownDescription": "The git repository, as you'd clone it: over ssh, https or a local path, e.g. `git@github.com:my-org/eca-config.git`."
+              },
+              "path": {
+                "type": "string",
+                "description": "The base config's path in the repository."
+              },
+              "ref": {
+                "type": "string",
+                "description": "The branch or tag to fetch it from. Defaults to the repository's default branch."
+              }
+            },
+            "required": [
+              "git",
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "examples": [
+        [
+          "https://config.example.com/eca/base.json"
+        ],
+        [
+          {
+            "git": "git@github.com:my-org/eca-config.git",
+            "path": "eca/base.json"
+          }
+        ],
+        [
+          {
+            "url": "https://api.github.com/repos/my-org/eca-config/contents/base.json",
+            "headers": {
+              "Authorization": "Bearer ${cmd:gh auth token}",
+              "Accept": "application/vnd.github.raw+json"
+            }
+          }
+        ]
+      ]
+    },
     "extraConfigs": {
       "type": "array",
       "description": "Additional config file paths (relative to workspace root or absolute, ~ supported) deep merged last, overriding all other config sources. Missing paths are logged and skipped.",
@@ -45,8 +124,8 @@
       "description": "Default model in format 'provider/model'. When null, ECA decides the default model.",
       "markdownDescription": "Default model in format 'provider/model'. When null, ECA decides the default model.",
       "examples": [
-        "anthropic/claude-sonnet-4-6",
-        "openai/gpt-5.2"
+        "anthropic/claude-sonnet-5-5",
+        "openai/gpt-6.2-sol"
       ]
     },
     "defaultAgent": {
@@ -309,6 +388,31 @@
         }
       }
     },
+    "transcription": {
+      "type": "object",
+      "description": "Speech to text for the editors' voice dictation (eca/transcription module): the provider of the chat's model transcribes, with your login or key.",
+      "markdownDescription": "Speech to text for the editors' [voice dictation](https://eca.dev/features#voice-dictation) (`eca/transcription` module): the provider of the chat's model transcribes, with your login or key.",
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string",
+          "description": "The model providers that offer several transcribe with, e.g. gpt-transcribe for an OpenAI API key. Else their default.",
+          "markdownDescription": "The model providers that offer several transcribe with, e.g. `gpt-transcribe` for an OpenAI API key. Else their default.",
+          "examples": [
+            "gpt-transcribe"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "description": "The language of the speech, an ISO-639-1 code like en. Else providers detect it.",
+          "markdownDescription": "The language of the speech, an ISO-639-1 code like `en`. Else providers detect it.",
+          "examples": [
+            "en",
+            "pt"
+          ]
+        }
+      }
+    },
     "variantsByModel": {
       "type": "object",
       "description": "Built-in variant definitions keyed by model-name regex pattern.",
@@ -530,8 +634,8 @@
         },
         "password": {
           "type": "string",
-          "description": "Auth token for Bearer authentication. When unset, a 32-byte hex token is auto-generated and logged to stderr.",
-          "markdownDescription": "Auth token for Bearer authentication. When unset, a 32-byte hex token is auto-generated and logged to stderr."
+          "description": "Password for the remote API, sent by clients as a Bearer token. Anyone with it can control ECA, including running commands, so keep it secret and long. When unset, a random 12-character one is generated; /remote shows it.",
+          "markdownDescription": "Password for the remote API, sent by clients as a Bearer token. Anyone with it can control ECA, including running commands, so keep it secret and long. When unset, a random 12-character one is generated; `/remote` shows it."
         },
         "tls": {
           "type": "object",
@@ -558,6 +662,34 @@
               "type": "string",
               "description": "Override URL to fetch the private key from.",
               "markdownDescription": "Override URL to fetch the private key from."
+            }
+          }
+        },
+        "push": {
+          "type": "object",
+          "description": "Push notifications to the devices subscribed through the remote API (Web Push), when a chat needs the user.",
+          "markdownDescription": "Push notifications to the devices subscribed through the remote API (Web Push), when a chat needs the user. See [Push notifications](https://eca.dev/config/remote#push-notifications).",
+          "additionalProperties": false,
+          "properties": {
+            "kinds": {
+              "type": "array",
+              "description": "The kinds a device subscribing without its own choice receives: 'finished' (a chat finished), 'approval' (a tool call waits on approval), 'question' (the agent asks a question). Defaults to all three.",
+              "markdownDescription": "The kinds a device subscribing without its own choice receives: `finished` (a chat finished), `approval` (a tool call waits on approval), `question` (the agent asks a question). Defaults to all three.",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "finished",
+                  "approval",
+                  "question"
+                ]
+              },
+              "uniqueItems": true,
+              "examples": [
+                [
+                  "approval",
+                  "question"
+                ]
+              ]
             }
           }
         }
@@ -884,6 +1016,30 @@
           "markdownDescription": "Prompt cache retention for Anthropic. `short` uses 5-min TTL (default), `long` uses 1-hour TTL at higher write cost. Only applies when hitting the direct Anthropic API.",
           "enum": ["short", "long"],
           "default": "short"
+        },
+        "transcription": {
+          "type": "object",
+          "description": "Voice dictation for this provider's models through its OpenAI-compatible transcription endpoint (/audio/transcriptions), with its key, e.g. a gateway like LiteLLM in front of Anthropic. For providers ECA doesn't transcribe with already, or whose login or key it can't.",
+          "markdownDescription": "[Voice dictation](https://eca.dev/features#voice-dictation) for this provider's models through its OpenAI-compatible transcription endpoint (`/audio/transcriptions`), with its key, e.g. a gateway like LiteLLM in front of Anthropic. For providers ECA doesn't transcribe with already, or whose login or key it can't.",
+          "additionalProperties": false,
+          "properties": {
+            "model": {
+              "type": "string",
+              "description": "The transcription model, as the endpoint names it. Setting it turns transcription on for this provider.",
+              "markdownDescription": "The transcription model, as the endpoint names it. Setting it turns transcription on for this provider.",
+              "examples": [
+                "gpt-transcribe",
+                "openai/gpt-transcribe",
+                "whisper-large-v3-turbo"
+              ]
+            },
+            "url": {
+              "type": "string",
+              "description": "The endpoint recordings go to. Defaults to the provider url plus /v1/audio/transcriptions, or plus /audio/transcriptions for openai-chat providers, whose url ends with /v1. Supports dynamic strings like ${env:VAR}.",
+              "markdownDescription": "The endpoint recordings go to. Defaults to the provider `url` plus `/v1/audio/transcriptions`, or plus `/audio/transcriptions` for `openai-chat` providers, whose `url` ends with `/v1`. Supports dynamic strings like `${env:VAR}`.",
+              "format": "uri"
+            }
+          }
         }
       },
       "additionalProperties": false
@@ -1060,7 +1216,7 @@
           "type": "string",
           "description": "Default model for this agent, overriding the global default. May be a full provider/model id or a bare model name resolved against the currently selected provider's models (provider-relative alias).",
           "markdownDescription": "Default model for this agent, overriding the global default. May be a full `provider/model` id or a bare model name resolved against the currently selected provider's models (provider-relative alias).",
-          "examples": ["anthropic/claude-sonnet-4-6", "explorer-small"]
+          "examples": ["anthropic/claude-sonnet-5-5", "explorer-small"]
         },
         "variant": {
           "type": "string",

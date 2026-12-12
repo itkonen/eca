@@ -24,11 +24,14 @@
     
     
       
-        <title>ECA Protocol - ECA - Editor Code Assistant</title>
+        <title>ECA Protocol - ECA</title>
       
     
     
       <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
       
       
 
@@ -47,7 +50,7 @@
       
     
     
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=fallback">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=fallback">
     
       <link rel="stylesheet" href="../stylesheets/layout.css">
     
@@ -80,7 +83,7 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ECA Protocol - ECA - Editor Code Assistant" />
+  <meta property="og:title" content="ECA Protocol - ECA" />
   <meta property="og:description" content="ECA protocol specification: the standardized client-server protocol for connecting AI assistants to code editors." />
   <meta property="og:url" content="https://eca.dev/protocol/" />
   <meta property="og:image" content="https://eca.dev/images/og-image.png" />
@@ -90,14 +93,19 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ECA Protocol - ECA - Editor Code Assistant" />
+  <meta name="twitter:title" content="ECA Protocol - ECA" />
   <meta name="twitter:description" content="ECA protocol specification: the standardized client-server protocol for connecting AI assistants to code editors." />
   <meta name="twitter:image" content="https://eca.dev/images/og-image.png" />
 
   </head>
   
   
-    <body dir="ltr">
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -117,57 +125,108 @@
     
     
       
-
-<header class="md-header" data-md-component="header">
+<header class="md-header md-header--shadow eca-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="ECA - Editor Code Assistant" class="md-header__button md-logo" aria-label="ECA - Editor Code Assistant" data-md-component="logo">
-      
+    <div class="eca-header__left">
+      <a href=".." title="ECA" class="md-header__button md-logo" aria-label="ECA" data-md-component="logo">
+        
   <img src="../images/logo.svg" alt="logo">
 
-    </a>
-    <label class="md-header__button md-icon" for="__drawer">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
-    </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <span class="md-ellipsis">
-            ECA - Editor Code Assistant
-          </span>
-        </div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            
-              ECA Protocol
-            
-          </span>
+      </a>
+      <div class="md-header__title" data-md-component="header-title">
+        <div class="md-header__ellipsis">
+          <div class="md-header__topic">
+            <a href=".." class="md-ellipsis eca-header__name">
+              ECA
+            </a>
+          </div>
+          <div class="md-header__topic" data-md-component="header-topic">
+            <span class="md-ellipsis">
+              
+                ECA Protocol
+              
+            </span>
+          </div>
         </div>
       </div>
-    </div>
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-    
+    </div><div class="eca-header__nav">
+    <div class="eca-header__links" role="navigation" aria-label="Tabs">
       
+        
       
-        <label class="md-header__button md-icon" for="__search">
+        
+      
+        
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        </label>
-        <div class="md-search" data-md-component="search" role="dialog">
+        
+      
+        
+      
+        
+      
+      
+        
+        
+      
+        
+        
+          
+          
+            
+          
+          <a href="../install/" class="eca-header__link">Docs</a>
+        
+      
+        
+        
+          
+          
+            
+          
+          <a href="/protocol/" class="eca-header__link eca-header__link--active">ECA Protocol</a>
+        
+      
+        
+        
+          
+          
+            
+          
+          <a href="https://plugins.eca.dev" class="eca-header__link" target="_blank" rel="noopener">Plugins<span class="eca-header__link-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 17.59 15.59 7H9V5h10v10h-2V8.41L6.41 19z"/></svg></span></a>
+        
+      
+        
+        
+          
+          
+            
+          
+          <a href="https://github.com/sponsors/editor-code-assistant" class="eca-header__link" target="_blank" rel="noopener">Support Us<span class="eca-header__link-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 17.59 15.59 7H9V5h10v10h-2V8.41L6.41 19z"/></svg></span></a>
+        
+      
+    </div><div class="eca-header__right eca-header__right--bare">
+      
+        
+      
+      
+      
+      
+        
+        
+          <label class="md-header__button md-icon" for="__search" title="Search" aria-label="Search">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          </label>
+          <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+    <form class="md-search__form" name="search"><input type="text" class="md-search__input" name="query" aria-label="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
+      </label><span class="eca-search__label" aria-hidden="true">Search</span><kbd class="eca-kbd eca-search__kbd" aria-hidden="true">⌘K</kbd>
       <nav class="md-search__options" aria-label="Search">
         
         <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
@@ -189,24 +248,120 @@
     </div>
   </div>
 </div>
+        
       
-    
-    
-      <div class="md-header__source">
-        <a href="https://github.com/editor-code-assistant/eca" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
-  </div>
-  <div class="md-source__repository">
-    editor-code-assistant/eca
-  </div>
-</a>
-      </div>
-    
-  </nav>
-  
+      
+        <a href="https://github.com/editor-code-assistant/eca" target="_blank" rel="noopener" title="Star editor-code-assistant/eca on GitHub" aria-label="Star editor-code-assistant/eca on GitHub" class="eca-gh" data-eca-stars="editor-code-assistant/eca">
+          <span class="eca-gh__label">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+            <span>Star</span>
+          </span>
+          <span class="eca-gh__tag" data-eca-stars-count hidden></span>
+        </a>
+      
+      
+        
+      
+        
+          <a href="https://clojurians.slack.com/archives/C093426FPUG" target="_blank" rel="noopener" aria-label="Discuss on Clojurian Slack" data-tip="Discuss on Clojurian Slack" data-tip-pos="below" class="eca-header__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M94.12 315.1c0 25.9-21.16 47.06-47.06 47.06S0 341 0 315.1s21.16-47.06 47.06-47.06h47.06zm23.72 0c0-25.9 21.16-47.06 47.06-47.06s47.06 21.16 47.06 47.06v117.84c0 25.9-21.16 47.06-47.06 47.06s-47.06-21.16-47.06-47.06zm47.06-188.98c-25.9 0-47.06-21.16-47.06-47.06S139 32 164.9 32s47.06 21.16 47.06 47.06v47.06zm0 23.72c25.9 0 47.06 21.16 47.06 47.06s-21.16 47.06-47.06 47.06H47.06C21.16 243.96 0 222.8 0 196.9s21.16-47.06 47.06-47.06zm188.98 47.06c0-25.9 21.16-47.06 47.06-47.06S448 171 448 196.9s-21.16 47.06-47.06 47.06h-47.06zm-23.72 0c0 25.9-21.16 47.06-47.06 47.06s-47.06-21.16-47.06-47.06V79.06c0-25.9 21.16-47.06 47.06-47.06s47.06 21.16 47.06 47.06zM283.1 385.88c25.9 0 47.06 21.16 47.06 47.06S309 480 283.1 480s-47.06-21.16-47.06-47.06v-47.06zm0-23.72c-25.9 0-47.06-21.16-47.06-47.06s21.16-47.06 47.06-47.06h117.84c25.9 0 47.06 21.16 47.06 47.06s-21.16 47.06-47.06 47.06z"/></svg>
+          </a>
+        
+      
+        
+      
+      <button type="button" class="eca-header__icon eca-theme" aria-label="Switch to dark mode" data-tip="Switch theme" data-tip-pos="below" data-eca-theme><span class="eca-theme__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 15" aria-hidden="true"><path transform="translate(15 0) scale(-1 1)" d="M7.85367 1.48956C7.65841 1.29429 7.34182 1.29429 7.14656 1.48956L1.48971 7.14641C1.29445 7.34167 1.29445 7.65825 1.48971 7.85352L7.14656 13.5104C7.34182 13.7056 7.65841 13.7056 7.85367 13.5104L13.5105 7.85352C13.7058 7.65825 13.7058 7.34167 13.5105 7.14641L7.85367 1.48956ZM7.5 2.55033L2.55037 7.49996L7.5 12.4496V2.55033Z" fill="currentColor" stroke="none" fill-rule="evenodd" clip-rule="evenodd"/></svg></span>
+      </button><label class="md-header__button md-icon eca-header__menu" for="__drawer"><svg class="eca-burger" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path class="eca-burger__a" d="M4 9h16"/><path class="eca-burger__b" d="M4 15h16"/></svg>
+      </label>
+    </div>
+    </div></nav>
 </header>
+<script>
+/* Light or dark theme: the moon button in the header switches it, the choice is kept in localStorage and
+   applied here, before the page below the header is drawn. Without a saved choice the theme follows the
+   operating system's. window.ecaSetScheme is
+   also used by the dev panel. */
+(function () {
+  var KEY = 'eca-color-scheme', body = document.body, root = document.documentElement;
+  function current() { return body.getAttribute('data-md-color-scheme') === 'slate' ? 'dark' : 'light'; }
+  function set(scheme, keep) {
+    if (scheme === 'dark') body.setAttribute('data-md-color-scheme', 'slate');
+    else body.removeAttribute('data-md-color-scheme');
+    root.setAttribute('data-eca-scheme', scheme);
+    var button = document.querySelector('[data-eca-theme]');
+    if (button) {
+      var label = scheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      button.setAttribute('aria-label', label);
+    }
+    if (keep) { try { localStorage.setItem(KEY, scheme); } catch (e) {} }
+    document.dispatchEvent(new CustomEvent('eca-scheme', { detail: scheme }));
+  }
+  window.ecaSetScheme = set;
+  // The system theme wins whenever it changes: a switch of the operating system's theme replaces any manual
+  // choice, live while the page is open, and on the next visit if it changed while the site was closed. The
+  // moon button saves a choice that holds until the system theme changes again.
+  var SYS = 'eca-system-scheme', system = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function read(k) { try { var v = localStorage.getItem(k); return v === 'dark' || v === 'light' ? v : null; } catch (e) { return null; } }
+  function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function fromSystem() { return system && system.matches ? 'dark' : 'light'; }
+  // A saved choice stands unless the system theme differs from the one seen at the last visit (none seen yet counts as the same)
+  var sys = fromSystem(), saved = read(KEY), seen = read(SYS);
+  var start = saved && (!seen || seen === sys) ? saved : sys;
+  set(start, false);
+  write(SYS, sys);
+  if (start !== saved) write(KEY, start);
+  if (system && system.addEventListener) {
+    system.addEventListener('change', function () { var v = fromSystem(); write(SYS, v); set(v, true); });
+  }
+  var toggle = document.querySelector('[data-eca-theme]');
+  if (toggle) toggle.addEventListener('click', function () { set(current() === 'dark' ? 'light' : 'dark', true); });
+
+  // Closed search field: the word Search shows the last query when there is one, cut with an ellipsis to the
+  // width of the word Search, so the field keeps its size. The input stays over the field, invisible, to take
+  // the click.
+  (function () {
+    var input = document.querySelector('[data-md-component="search-query"]');
+    var label = document.querySelector('.eca-search__label');
+    var open = document.getElementById('__search');
+    if (!input || !label || !open) return;
+    var HINT = label.textContent;
+    function fit() {
+      // The label's width in em, taken from the word Search once the font has loaded, so it follows font size changes
+      var px = parseFloat(getComputedStyle(label).fontSize);
+      if (!label.offsetWidth || !px) return;
+      document.querySelector('.eca-header').style.setProperty('--eca-search-label-w', (label.offsetWidth / px) + 'em');
+    }
+    function show() {
+      var query = input.value.trim();
+      label.textContent = query || HINT;
+      label.classList.toggle('eca-search__label--query', !!query);
+    }
+    function sync() { if (!open.checked) show(); }
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
+    open.addEventListener('change', sync);
+    input.addEventListener('blur', function () { setTimeout(sync, 0); });
+    input.addEventListener('input', sync);
+    document.addEventListener('click', function () { setTimeout(sync, 0); });
+    show();
+  })();
+
+  // Search shortcut: the chip in the closed search field shows it, and it focuses the search input, which
+  // is what makes Material open the search
+  var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  Array.prototype.forEach.call(document.querySelectorAll('.eca-search__kbd'), function (chip) {
+    chip.textContent = mac ? '\u2318K' : 'Ctrl K';
+  });
+  document.addEventListener('keydown', function (ev) {
+    if ((ev.metaKey || ev.ctrlKey) && !ev.altKey && !ev.shiftKey && ev.key.toLowerCase() === 'k') {
+      var input = document.querySelector('[data-md-component="search-query"]');
+      if (!input) return;
+      ev.preventDefault();
+      input.focus();
+      input.select();
+    }
+  });
+})();
+</script>
     
     <div class="md-container" data-md-component="container">
       
@@ -214,168 +369,6 @@
         
           
             
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href=".." class="md-tabs__link">
-        
-  
-  
-    
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../install/" class="md-tabs__link">
-          
-  
-  
-  Documentation
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="/install/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Install
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="/config/introduction/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Configuration
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="/protocol/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Protocol
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="/troubleshooting/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Troubleshooting
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://plugins.eca.dev" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Plugins
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://github.com/sponsors/editor-code-assistant" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Support Us
-
-      </a>
-    </li>
-  
-
-      
-    </ul>
-  </div>
-</nav>
           
         
       
@@ -395,12 +388,12 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="ECA - Editor Code Assistant" class="md-nav__button md-logo" aria-label="ECA - Editor Code Assistant" data-md-component="logo">
+    <a href=".." title="ECA" class="md-nav__button md-logo" aria-label="ECA" data-md-component="logo">
       
   <img src="../images/logo.svg" alt="logo">
 
     </a>
-    ECA - Editor Code Assistant
+    ECA
   </label>
   
     <div class="md-nav__source">
@@ -470,7 +463,7 @@
   
   
   <span class="md-ellipsis">
-    Documentation
+    Docs
     
   </span>
   
@@ -481,7 +474,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
-            Documentation
+            Docs
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1548,6 +1541,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#audio-transcribe" class="md-nav__link">
+    <span class="md-ellipsis">
+      Audio transcribe (↩)
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1889,78 +1891,12 @@
   
   
     <li class="md-nav__item">
-      <a href="/install/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Install
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="/config/introduction/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Configuration
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="/protocol/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Protocol
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="/troubleshooting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Troubleshooting
+    ECA Protocol
     
   </span>
   
@@ -2464,6 +2400,15 @@
   <a href="#rewrite-content-received" class="md-nav__link">
     <span class="md-ellipsis">
       Rewrite Content Received (←)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audio-transcribe" class="md-nav__link">
+    <span class="md-ellipsis">
+      Audio transcribe (↩)
     </span>
   </a>
   
@@ -3466,6 +3411,7 @@ all behave like any other chat.</p>
 <span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="nx">ChatImageContent</span>
 <span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="nx">ChatProgressContent</span><span class="w"> </span>
 <span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="nx">ChatUsageContent</span>
+<span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="nx">ChatTurnUsageContent</span>
 <span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="nx">ChatReasonStartedContent</span><span class="w"> </span>
 <span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="nx">ChatReasonTextContent</span><span class="w"> </span>
 <span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="nx">ChatReasonFinishedContent</span><span class="w"> </span>
@@ -3704,7 +3650,9 @@ all behave like any other chat.</p>
 <span class="w">    </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;usage&#39;</span><span class="p">;</span>
 
 <span class="w">    </span><span class="cm">/**</span>
-<span class="cm">     * The total input + output tokens of the whole chat session so far.</span>
+<span class="cm">     * The tokens the chat&#39;s context holds: the input, cache and output</span>
+<span class="cm">     * tokens of its last request, to compare with `limit.context`. For what</span>
+<span class="cm">     * a turn used, see `ChatTurnUsageContent`.</span>
 <span class="cm">     */</span>
 <span class="w">    </span><span class="nx">sessionTokens</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
 
@@ -3815,6 +3763,71 @@ all behave like any other chat.</p>
 <span class="cm">         */</span>
 <span class="w">        </span><span class="nx">freeEmoji?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * What a turn used, from its prompt to its end, summed over all its requests</span>
+<span class="cm"> * to the model: tool call rounds, retries and compactions included, steered</span>
+<span class="cm"> * messages too, and the requests of the subagents it ran, not the calls</span>
+<span class="cm"> * modules make on their own, e.g. to title the chat. Unlike `usage`, sent</span>
+<span class="cm"> * after each request, it is told once per turn, so clients can show it along</span>
+<span class="cm"> * the turn, e.g. under its answer.</span>
+<span class="cm"> *</span>
+<span class="cm"> * Sent right before the `finished` progress of a turn in which a request to</span>
+<span class="cm"> * the model reported its usage, a stopped turn included, telling what it used</span>
+<span class="cm"> * until then; turns that never reached the model, like a command answering by</span>
+<span class="cm"> * itself, or whose provider reports no usage, have none. It is kept with the</span>
+<span class="cm"> * chat&#39;s history: when the chat is opened again (`chat/open`, `chat/history`),</span>
+<span class="cm"> * it follows the last message of its turn again. Turns from before ECA kept</span>
+<span class="cm"> * it have none.</span>
+<span class="cm"> */</span>
+<span class="kd">interface</span><span class="w"> </span><span class="nx">ChatTurnUsageContent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;turnUsage&#39;</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * The model of the turn, e.g. &#39;anthropic/claude-sonnet-4-6&#39;.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nx">model</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * How long the turn took, from when the server received its prompt to</span>
+<span class="cm">     * its end, in milliseconds. Includes the tools running and waits for the</span>
+<span class="cm">     * user, e.g. to approve a tool call.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nx">totalTimeMs</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * The tokens the model generated: text, reasoning and tool calls.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nx">outputTokens</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * The tokens sent to the model, cache reads and writes included. Each</span>
+<span class="cm">     * request sends the whole context again, so it grows with the chat.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nx">inputTokens</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * How fast `model` generated during the turn, in output tokens per second</span>
+<span class="cm">     * rounded to an integer: the output tokens of its responses over the time</span>
+<span class="cm">     * they took to generate them, each measured like `messageOutputTps` of</span>
+<span class="cm">     * `ChatUsageContent`, from its first generated token to its end. Tool</span>
+<span class="cm">     * runs, waits for the user and the time before the first token are left</span>
+<span class="cm">     * out. Each response weighs as long as it took, so a short one, like a</span>
+<span class="cm">     * tool call of a few tokens, barely sways it, unlike an average of</span>
+<span class="cm">     * `messageOutputTps`. The responses of the subagents it ran don&#39;t count,</span>
+<span class="cm">     * their model may be another. Absent when no response of the chat could</span>
+<span class="cm">     * be measured, e.g. non-streamed requests, and in turns from before ECA</span>
+<span class="cm">     * told it.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nx">outputTps?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * The cost of the turn, formatted like `lastMessageCost` of</span>
+<span class="cm">     * `ChatUsageContent`. Absent when a request of it had no known price or</span>
+<span class="cm">     * used a subscription login (see `quota` of `ChatUsageContent`).</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nx">cost?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 <span class="p">}</span>
 
 <span class="cm">/**</span>
@@ -4312,7 +4325,9 @@ all behave like any other chat.</p>
 <span class="cm">/**</span>
 <span class="cm"> * A named checkpoint flag in the chat history.</span>
 <span class="cm"> * Flags act as bookmarks that survive across sessions</span>
-<span class="cm"> * and are discoverable via timeline.</span>
+<span class="cm"> * and are discoverable via timeline. The chat can be forked</span>
+<span class="cm"> * from a flag (`chat/fork`) or rolled back to it (`chat/rollback`),</span>
+<span class="cm"> * which keeps the flag.</span>
 <span class="cm"> */</span>
 <span class="kd">interface</span><span class="w"> </span><span class="nx">ChatFlagContent</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;flag&#39;</span><span class="p">;</span>
@@ -4583,9 +4598,12 @@ the server silently does nothing.</p>
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="chat-rollback">Chat rollback (↩)<a class="headerlink" href="#chat-rollback" title="Permanent link">#</a></h3>
-<p>A client request to rollback chat messages to before a specific user sent message using <code>contentId</code>.
+<p>A client request to rollback chat messages to before a specific user sent message using <code>contentId</code>,
+or to a flag: a flag is a checkpoint, so it is kept and only the messages after it are removed, letting
+the chat be rolled back to it again.
 Clients should show an option close to user sent messages in chat to rollback, calling this method, only for
-messages carrying a <code>contentId</code>: some user messages, like a compaction summary, have none.
+messages carrying a <code>contentId</code>: some user messages, like a compaction summary, have none. Clients may
+show it close to flags too.
 Server will then remove the messages from its memory after that contentId and produce <code>chat/cleared</code> followed 
 with <code>chat/contentReceived</code> with the kept messages. Clients with the <code>incrementalUpdates</code> capability receive
 a single <code>chat/truncated</code> instead. When the chat is unknown or <code>contentId</code> is missing or matches no message,
@@ -4603,7 +4621,8 @@ the server returns an error without changing the history or any file.</p>
 
 <span class="w">    </span><span class="cm">/**</span>
 <span class="cm">     * The contentId of the message to roll back to: it and every later</span>
-<span class="cm">     * message are removed.</span>
+<span class="cm">     * message are removed, except a flag, which is kept, only the later</span>
+<span class="cm">     * messages being removed.</span>
 <span class="cm">     */</span>
 <span class="w">    </span><span class="nx">contentId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 
@@ -4767,7 +4786,8 @@ also sent to the original chat.</p>
 </code></pre></div>
 <h3 id="chat-truncated">Chat truncated (←)<a class="headerlink" href="#chat-truncated" title="Permanent link">#</a></h3>
 <p>A server notification to remove a message and everything after it from a chat UI, keeping the earlier
-messages as they are. Only sent to clients with the <code>incrementalUpdates</code> capability, currently after
+messages as they are, or, with <code>afterContentId</code>, only what comes after a message kept, like the flag a
+chat was rolled back to. Only sent to clients with the <code>incrementalUpdates</code> capability, currently after
 <code>chat/rollback</code>. When the message is not loaded in the client (e.g. it is on an unloaded history page),
 clients should re-open the chat via <code>chat/open</code>.</p>
 <p><em>Notification:</em> </p>
@@ -4782,9 +4802,17 @@ clients should re-open the chat via <code>chat/open</code>.</p>
 <span class="w">    </span><span class="nx">chatId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 
 <span class="w">    </span><span class="cm">/**</span>
-<span class="cm">     * The contentId of the first removed message.</span>
+<span class="cm">     * The contentId of the first removed message. Absent when</span>
+<span class="cm">     * `afterContentId` is present.</span>
 <span class="cm">     */</span>
-<span class="w">    </span><span class="nx">contentId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">contentId?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * The contentId of the last kept message, like the flag a chat was</span>
+<span class="cm">     * rolled back to: every message after it is removed, it is kept.</span>
+<span class="cm">     * Present instead of `contentId`.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nx">afterContentId?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="chat-opened">Chat opened (←)<a class="headerlink" href="#chat-opened" title="Permanent link">#</a></h3>
@@ -5602,6 +5630,66 @@ The response is streamed via <code>rewrite/contentReceived</code> server notific
 <span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="nx">RewriteErrorContent</span>
 <span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="nx">RewriteFinishedContent</span><span class="p">;</span>
 </code></pre></div>
+<h3 id="audio-transcribe">Audio transcribe (↩)<a class="headerlink" href="#audio-transcribe" title="Permanent link">#</a></h3>
+<p>A request sent from client to server to turn a recording into text, for voice dictation: the client records the user, sends the audio, and puts the text in its prompt for the user to review. The provider of the chat's model transcribes, with the user's login or key, when it can: clients should offer dictation only in the chats whose model's provider is in <code>config/updated</code>'s <code>chat.transcription.providers</code>.</p>
+<p>ECA doesn't keep the audio; the provider may (e.g. ChatGPT logins keep it for 30 days).</p>
+<p><em>Request:</em> </p>
+<ul>
+<li>method: <code>audio/transcribe</code></li>
+<li>params: <code>AudioTranscribeParams</code> defined as follows:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nx">AudioTranscribeParams</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * The chat the dictation is for.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nx">chatId?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * The chat&#39;s selected model, as `chat/prompt` sends it: its provider</span>
+<span class="cm">     * transcribes. Without it, the chat&#39;s model, else the default model.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nx">model?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * The recording, base64-encoded. At most 25 MB once decoded.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nx">audio</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * The recording&#39;s format: `audio/wav`, `audio/webm`, `audio/ogg`,</span>
+<span class="cm">     * `audio/mpeg`, `audio/mp4` or `audio/flac` (parameters like</span>
+<span class="cm">     * `;codecs=opus` are fine). 16 kHz mono 16-bit PCM WAV is the one every</span>
+<span class="cm">     * provider takes; some only take it.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nx">mimeType</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * The language of the speech, an ISO-639-1 code like `en`. Else the</span>
+<span class="cm">     * `transcription.language` config, else the provider detects it.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nx">language?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><em>Response:</em> <code>AudioTranscribeResponse | Error</code></p>
+<div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nx">AudioTranscribeResponse</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * The transcript, empty when the recording had no speech.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * The provider that transcribed, e.g. `openai`.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nx">provider</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * The model that transcribed, when the provider tells it, e.g.</span>
+<span class="cm">     * `openai/gpt-transcribe`.</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nx">model?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The error's message is for the user, e.g. when the provider can't transcribe, the user isn't logged in or the recording is too long.</p>
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">#</a></h2>
 <h3 id="config-updated">Config updated (←)<a class="headerlink" href="#config-updated" title="Permanent link">#</a></h3>
 <p>A server notification with the new config server is considering (models, agents etc), usually related to config or auth changes.
@@ -5686,6 +5774,19 @@ Clients should update UI accordingly, if a field is missing/null, means it had n
 <span class="cm">         * the auto-approval behavior for that chat without changing others.</span>
 <span class="cm">         */</span>
 <span class="w">        </span><span class="nx">selectTrust?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+
+<span class="w">        </span><span class="cm">/**</span>
+<span class="cm">         * Voice dictation (`audio/transcribe`): the providers that can</span>
+<span class="cm">         * transcribe audio with the user&#39;s logins and keys. A chat&#39;s model,</span>
+<span class="cm">         * `provider/model`, transcribes when its provider (the part before</span>
+<span class="cm">         * the first `/`) is one of them: clients offer dictation in that</span>
+<span class="cm">         * chat only then. Session-wide, sent again when it changes, e.g.</span>
+<span class="cm">         * after a login or logout, empty once the `eca/transcription` module</span>
+<span class="cm">         * is turned off.</span>
+<span class="cm">         */</span>
+<span class="w">        </span><span class="nx">transcription</span><span class="o">?:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nx">providers</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[];</span>
+<span class="w">        </span><span class="p">};</span>
 
 <span class="w">        </span><span class="cm">/**</span>
 <span class="cm">        * Message to show when starting a new chat.</span>
@@ -6543,7 +6644,7 @@ Clients can track all tasks to derive aggregate initialization progress.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 18, 2026 22:54:31 UTC">November 18, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:03:35 UTC">December 11, 2026</span>
   </span>
 
     
@@ -6573,6 +6674,7 @@ Clients can track all tasks to derive aggregate initialization progress.</p>
 
   
   <nav class="md-footer__inner md-grid" aria-label="Footer" >
+    <div class="eca-footer-nav">
     
     <a href="../config/examples/" class="md-footer__link md-footer__link--prev">
       <div class="md-footer__button md-icon">
@@ -6597,6 +6699,7 @@ Clients can track all tasks to derive aggregate initialization progress.</p>
       </div>
     </a>
     
+    </div>
   </nav>
   
 
@@ -6605,7 +6708,7 @@ Clients can track all tasks to derive aggregate initialization progress.</p>
       <div class="md-copyright">
         
           <div class="md-copyright__highlight">
-            Copyright &copy; 2026 ECA Contributors. Free & Open Source.
+            Copyright &copy; 2026 ECA Contributors. Free & open-source.
             <span class="eca-footer-credit">Icons courtesy of <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a>.</span>
           </div>
         
@@ -6666,9 +6769,39 @@ Clients can track all tasks to derive aggregate initialization progress.</p>
       
         <script src="../js/toc-hash.js"></script>
       
+        <script src="../javascripts/gh-stars.js"></script>
+      
     
   
-  
-
+  <div id="eca-tip" class="eca-tip" popover="manual"></div>
+  <script>
+    (function () {
+      var tip = document.getElementById("eca-tip");
+      if (!tip || !tip.showPopover) return;
+      // No tooltips where there is no hover (phones and tablets): a tap would leave it open
+      var noHover = window.matchMedia("(hover: none)");
+      function show(el) {
+        if (noHover.matches) return;
+        var r = el.getBoundingClientRect(), below = el.dataset.tipPos === "below";
+        tip.textContent = el.dataset.tip;
+        tip.classList.toggle("eca-tip--below", below);
+        tip.style.left = r.left + r.width / 2 + "px";
+        tip.style.top = (below ? r.bottom + 8 : r.top - 8) + "px";
+        tip.showPopover();
+        // Keep it inside the viewport: it is centered on the element, so near an edge it is moved in
+        var half = tip.offsetWidth / 2, x = r.left + r.width / 2;
+        tip.style.left = Math.min(Math.max(x, half + 8), document.documentElement.clientWidth - half - 8) + "px";
+      }
+      function hide() { if (tip.matches(":popover-open")) tip.hidePopover(); }
+      function target(e) { return e.target.closest ? e.target.closest("[data-tip]") : null; }
+      document.addEventListener("mouseover", function (e) { var el = target(e); if (el) show(el); });
+      document.addEventListener("mouseout", function (e) {
+        var el = target(e);
+        if (el && !el.contains(e.relatedTarget)) hide();
+      });
+      document.addEventListener("focusin", function (e) { var el = target(e); if (el && el.matches(":focus-visible")) show(el); });
+      document.addEventListener("focusout", function (e) { if (target(e)) hide(); });
+    })();
+  </script>
   </body>
 </html>
