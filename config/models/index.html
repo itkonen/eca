@@ -1928,7 +1928,7 @@ To use a mirror instead (e.g. in air-gapped environments), set the <code>ECA_MOD
 <tr>
 <td><code>httpClient</code></td>
 <td>map</td>
-<td>Allow customize the http-client for this provider requests, like changing http version</td>
+<td>HTTP client options for this provider, such as <code>version</code> (<code>http-1.1</code> or <code>http-2</code>) and <code>connect-timeout</code> in milliseconds.</td>
 <td>No</td>
 </tr>
 <tr>
@@ -1947,6 +1947,12 @@ To use a mirror instead (e.g. in air-gapped environments), set the <code>ECA_MOD
 <td><code>rateLimitMaxWaitSeconds</code></td>
 <td>integer</td>
 <td>Maximum provider-supplied rate-limit reset wait, including ECA's one-second safety buffer (default: <code>60</code>)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>responseHeadersTimeoutSeconds</code></td>
+<td>integer</td>
+<td>Overrides the <a href="../network/#streaming-requests">streaming request header timeout</a> for this provider. Set <code>0</code> to disable.</td>
 <td>No</td>
 </tr>
 <tr>
@@ -1995,6 +2001,12 @@ To use a mirror instead (e.g. in air-gapped environments), set the <code>ECA_MOD
 <td><code>models &lt;model&gt; imageInput</code></td>
 <td>boolean</td>
 <td>Override whether the model accepts image input (vision); useful when models.dev does not know the model</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>models &lt;model&gt; imageOutput</code></td>
+<td>boolean</td>
+<td>Override whether the model outputs images itself: <code>openai-chat</code> requests then ask for them and send no output token limit, which Gemini's image models don't support (see <a href="../../features/#images">Images</a>); useful when models.dev does not know the model</td>
 <td>No</td>
 </tr>
 <tr>
@@ -2207,7 +2219,7 @@ gpg<span class="w"> </span>--batch<span class="w"> </span>-q<span class="w"> </s
 - Authentication priority: a configured <code>key</code> (with dynamic string parse support, including <code>${env:OPENAI_API_KEY}</code>-style defaults that resolve from environment variables) takes precedence over <code>/login</code> (OAuth/subscription) auth, which in turn takes precedence over a bare <code>&lt;PROVIDER&gt;_API_KEY</code> env var. A configured/env key can therefore incur paid API usage even when you are logged in.
 - All providers with API key auth can use credential files.</p>
 <h3 id="retry-policy-and-rules">Retry Policy and Rules<a class="headerlink" href="#retry-policy-and-rules" title="Permanent link">#</a></h3>
-<p>ECA automatically retries requests on common transient errors (429 and any 5xx server error, like 500, 503, 504, 520 or 529, as the OpenAI and Anthropic SDKs do), provider overload errors, and premature stream termination. The provider-level <code>retry</code> object controls the retry budget and exponential backoff for both normal chats and sub-agents:</p>
+<p>ECA automatically retries requests on common transient errors (429 and any 5xx server error, like 500, 503, 504, 520 or 529, as the OpenAI and Anthropic SDKs do), provider overload errors, and premature stream termination. An error a provider reports inside the stream, after its 200 status (like OpenRouter's mid-stream errors), counts as the same HTTP error. The provider-level <code>retry</code> object controls the retry budget and exponential backoff for both normal chats and sub-agents:</p>
 <table>
 <thead>
 <tr>
@@ -2309,7 +2321,7 @@ gpg<span class="w"> </span>--batch<span class="w"> </span>-q<span class="w"> </s
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:03:35 UTC">December 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 20:46:50 UTC">December 22, 2026</span>
   </span>
 
     

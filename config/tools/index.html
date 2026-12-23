@@ -734,6 +734,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#parallel-tool-calls" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parallel tool calls
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1466,6 +1475,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#parallel-tool-calls" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parallel tool calls
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1653,7 +1671,7 @@
 </ul>
 <h2 id="mcp">MCP<a class="headerlink" href="#mcp" title="Permanent link">#</a></h2>
 <p>For MCP servers configuration, use the <code>mcpServers</code> config, examples:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:8"><input checked="checked" id="stdio" name="__tabbed_1" type="radio" /><input id="http-streamable-or-sse" name="__tabbed_1" type="radio" /><input id="oauth-with-pre-registered-client" name="__tabbed_1" type="radio" /><input id="confidential-oauth-eg-slack" name="__tabbed_1" type="radio" /><input id="static-auth-header" name="__tabbed_1" type="radio" /><input id="advanced--dcr-client-name-override" name="__tabbed_1" type="radio" /><input id="per-project-auth--authscope" name="__tabbed_1" type="radio" /><input id="disabling-a-mcp" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="stdio">Stdio</label><label for="http-streamable-or-sse">HTTP (streamable or sse)</label><label for="oauth-with-pre-registered-client">OAuth with pre-registered client</label><label for="confidential-oauth-eg-slack">Confidential OAuth (e.g. Slack)</label><label for="static-auth-header">Static auth header</label><label for="advanced--dcr-client-name-override">Advanced — DCR client name override</label><label for="per-project-auth--authscope">Per-project auth — authScope</label><label for="disabling-a-mcp">Disabling a MCP</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:9"><input checked="checked" id="stdio" name="__tabbed_1" type="radio" /><input id="http-streamable-or-sse" name="__tabbed_1" type="radio" /><input id="oauth-with-pre-registered-client" name="__tabbed_1" type="radio" /><input id="confidential-oauth-eg-slack" name="__tabbed_1" type="radio" /><input id="oauth-scopes-eg-github" name="__tabbed_1" type="radio" /><input id="static-auth-header" name="__tabbed_1" type="radio" /><input id="advanced--dcr-client-name-override" name="__tabbed_1" type="radio" /><input id="per-project-auth--authscope" name="__tabbed_1" type="radio" /><input id="disabling-a-mcp" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="stdio">Stdio</label><label for="http-streamable-or-sse">HTTP (streamable or sse)</label><label for="oauth-with-pre-registered-client">OAuth with pre-registered client</label><label for="confidential-oauth-eg-slack">Confidential OAuth (e.g. Slack)</label><label for="oauth-scopes-eg-github">OAuth scopes (e.g. GitHub)</label><label for="static-auth-header">Static auth header</label><label for="advanced--dcr-client-name-override">Advanced — DCR client name override</label><label for="per-project-auth--authscope">Per-project auth — authScope</label><label for="disabling-a-mcp">Disabling a MCP</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">~/.config/eca/config.json</span><pre><span></span><code><span class="p">{</span>
@@ -1720,6 +1738,26 @@ certificate warning — click <em>Advanced → Proceed</em> to complete the flow
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>ECA requests the OAuth scopes the server asks for. Set <code>scopes</code> to request
+others instead: fewer permissions, or ones the server doesn't announce, like
+GitHub's <code>workflow</code> to change workflow files.</p>
+<div class="highlight"><span class="filename">~/.config/eca/config.json</span><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="s2">&quot;mcpServers&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;github&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">&quot;url&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;https://api.githubcopilot.com/mcp/&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">&quot;clientId&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;&lt;your-github-oauth-app-client-id&gt;&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">&quot;clientSecret&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;&lt;your-github-oauth-app-client-secret&gt;&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">&quot;oauthPort&quot;</span><span class="o">:</span><span class="w"> </span><span class="mf">19284</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">&quot;scopes&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;repo&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;read:org&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;workflow&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;offline_access&quot;</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>They're requested exactly as listed, so include <code>offline_access</code> if the
+provider needs it to issue refresh tokens. After you change <code>scopes</code>, ECA
+asks you to sign in to the server again.</p>
 </div>
 <div class="tabbed-block">
 <p>For servers that accept a static token (e.g. a personal access token),
@@ -1796,7 +1834,7 @@ interpolation (<code>${env:...}</code>, <code>${file:...}</code>, <code>${cmd:..
 <p>Ready-to-use configs for some third-party MCP servers. Most remote servers work with just a <code>url</code> (OAuth is handled automatically) or a <code>url</code> plus an auth header, as shown above.</p>
 <!-- Adding an example? Keep it short: one line describing the server, a single config block and one line with notes/docs link. Keep tabs sorted alphabetically. -->
 
-<div class="tabbed-set tabbed-alternate" data-tabs="2:9"><input checked="checked" id="cohesivity" name="__tabbed_2" type="radio" /><input id="cooper-email" name="__tabbed_2" type="radio" /><input id="equibles" name="__tabbed_2" type="radio" /><input id="fxmacrodata" name="__tabbed_2" type="radio" /><input id="looot" name="__tabbed_2" type="radio" /><input id="mobilebox" name="__tabbed_2" type="radio" /><input id="serply" name="__tabbed_2" type="radio" /><input id="sofya" name="__tabbed_2" type="radio" /><input id="youcom" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="cohesivity">Cohesivity</label><label for="cooper-email">Cooper Email</label><label for="equibles">Equibles</label><label for="fxmacrodata">FXMacroData</label><label for="looot">looot</label><label for="mobilebox">Mobilebox</label><label for="serply">Serply</label><label for="sofya">Sofya</label><label for="youcom">You.com</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:11"><input checked="checked" id="cohesivity" name="__tabbed_2" type="radio" /><input id="cooper-email" name="__tabbed_2" type="radio" /><input id="equibles" name="__tabbed_2" type="radio" /><input id="fxmacrodata" name="__tabbed_2" type="radio" /><input id="looot" name="__tabbed_2" type="radio" /><input id="magic-hour" name="__tabbed_2" type="radio" /><input id="mobilebox" name="__tabbed_2" type="radio" /><input id="serply" name="__tabbed_2" type="radio" /><input id="sofya" name="__tabbed_2" type="radio" /><input id="webrouter" name="__tabbed_2" type="radio" /><input id="youcom" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="cohesivity">Cohesivity</label><label for="cooper-email">Cooper Email</label><label for="equibles">Equibles</label><label for="fxmacrodata">FXMacroData</label><label for="looot">looot</label><label for="magic-hour">Magic Hour</label><label for="mobilebox">Mobilebox</label><label for="serply">Serply</label><label for="sofya">Sofya</label><label for="webrouter">WebRouter</label><label for="youcom">You.com</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p><a href="https://cohesivity.ai?ref=gh-eca">Cohesivity</a>: backend services for the apps you build (Postgres, Redis, object storage, hosting, auth).</p>
@@ -1865,6 +1903,21 @@ interpolation (<code>${env:...}</code>, <code>${file:...}</code>, <code>${cmd:..
 <p>Signs in via OAuth; for headless setups add an <code>Authorization: Bearer ${env:LOOOT_API_KEY}</code> header. Paid per call, keep approval prompts on. <a href="https://docs.looot.ai">Docs</a>.</p>
 </div>
 <div class="tabbed-block">
+<p><a href="https://magichour.ai">Magic Hour</a>: image, video and voice generation, for example a product image or a short demo clip for the page you're building.</p>
+<div class="highlight"><span class="filename">~/.config/eca/config.json</span><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="s2">&quot;mcpServers&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;magic-hour&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">&quot;url&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;https://mcp.magichour.ai/?profile=core&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">&quot;headers&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">&quot;Authorization&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Bearer ${env:MAGIC_HOUR_API_KEY}&quot;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Get a key at <a href="https://magichour.ai/developer">magichour.ai/developer</a>. Without one the tools are listed, but calls fail with 401. Each generation uses credits, keep approval prompts on. <code>?profile=core</code> loads 18 tools; remove it for the full set. <a href="https://docs.magichour.ai/integration/model-context-protocol">Docs</a>.</p>
+</div>
+<div class="tabbed-block">
 <p><a href="https://mobilebox.dev">Mobilebox</a>: cloud Android phones and iOS simulators your agent drives through the screen (read it as numbered elements, tap, type, install an APK), for checking the app it just built.</p>
 <div class="highlight"><span class="filename">~/.config/eca/config.json</span><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="s2">&quot;mcpServers&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
@@ -1877,7 +1930,7 @@ interpolation (<code>${env:...}</code>, <code>${file:...}</code>, <code>${cmd:..
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Get a key at <a href="https://mobilebox.dev/signup">mobilebox.dev/signup</a> ($2 starter credit), or drop <code>headers</code> to sign in via OAuth. $0.01 a minute while a phone runs; ask the agent to delete it at the end. <a href="https://mobilebox.dev/docs">Docs</a>.</p>
+<p>Get a key at <a href="https://mobilebox.dev/signup">mobilebox.dev/signup</a> ($5 starter credit), or drop <code>headers</code> to sign in via OAuth. Continue on a $10 or $100 monthly plan; cloud Android costs $0.01/min and iOS simulators $0.03/min, billed per second. Ask the agent to delete its phone at the end. <a href="https://mobilebox.dev/docs">Docs</a>.</p>
 </div>
 <div class="tabbed-block">
 <p><a href="https://serply.io">Serply</a>: Google (web, news, scholar, maps, jobs, videos) and Bing search, URL scraping.</p>
@@ -1910,6 +1963,25 @@ interpolation (<code>${env:...}</code>, <code>${file:...}</code>, <code>${cmd:..
 <p>Get a key at <a href="https://sofya.co/dashboard">sofya.co/dashboard</a>, or drop <code>headers</code> to sign in via OAuth. Paid per call (search 1-2 credits, research 50), keep approval prompts on. <a href="https://sofya.co/docs">Docs</a>.</p>
 </div>
 <div class="tabbed-block">
+<p><a href="https://github.com/Nimbleway/webrouter">WebRouter</a> can find a public source and read the selected page without an API key. For example, search for an RFC, choose the RFC Editor result, then extract that exact URL to check a quotation. Automatic search can send the query to more than one provider. The reader receives the selected URL.</p>
+<p>On macOS, install the server with Python 3.11+ and <a href="https://docs.astral.sh/uv/">uv</a>. Ensure <code>web-router-mcp</code> is on the editor's PATH.</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="s1">&#39;&gt;=3.11&#39;</span><span class="w"> </span>--with<span class="w"> </span><span class="s1">&#39;mcp&gt;=2.2,&lt;3&#39;</span><span class="w"> </span>--with<span class="w"> </span>python-dotenv<span class="w"> </span><span class="nv">webrouter</span><span class="o">==</span><span class="m">0</span>.17.0
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;mcpServers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;webrouter&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/bin/sh&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;args&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">&quot;-c&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">&quot;set -eu; d=$(mktemp -d); trap &#39;rm -rf \&quot;$d\&quot;&#39; EXIT; cd \&quot;$d\&quot;; env -i HOME=\&quot;$d\&quot; PATH=\&quot;$PATH\&quot; WEB_ROUTER_MCP_TOOLS=search,extract WEB_ROUTER_MCP_LOAD_ENV=off web-router-mcp&quot;</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The launcher gives the server an empty home and working directory so it cannot pick up project or user API keys. Only <code>search</code> and <code>extract</code> are exposed. Use <code>auto</code> to try another available search provider after an empty result or failure, or choose <code>exa-mcp</code> to keep search with one provider. Choose <code>jina</code> to read the selected page. <a href="https://docs.webrouter.net/">WebRouter documentation</a></p>
+</div>
+<div class="tabbed-block">
 <p><a href="https://you.com/?utm_source=editor-code-assistant-eca&amp;utm_medium=2026-08-oss-integrations&amp;utm_content=docs">You.com</a>: web search with citations, URL content extraction and multi-step research.</p>
 <div class="highlight"><span class="filename">~/.config/eca/config.json</span><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="s2">&quot;mcpServers&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
@@ -1926,12 +1998,19 @@ interpolation (<code>${env:...}</code>, <code>${file:...}</code>, <code>${cmd:..
 </div>
 </div>
 </div>
+<h3 id="parallel-tool-calls">Parallel tool calls<a class="headerlink" href="#parallel-tool-calls" title="Permanent link">#</a></h3>
+<p>ECA groups consecutive parallel-safe calls in a model response. Each other call runs alone. ECA runs these groups in the order the model requested, waiting for each group to finish before starting the next.</p>
+<p>Within a group, an automatically approved call can start while an earlier call waits for your approval. Either call can finish first.</p>
+<p>MCP tools run alone by default unless they declare <code>annotations.readOnlyHint: true</code>. Set <code>parallelSafe: true</code> to allow all tools on a server to run in parallel:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;mcpServers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;docs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;docs-server&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;parallelSafe&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}}}</span>
+</code></pre></div>
 <h2 id="custom-tools">Custom Tools<a class="headerlink" href="#custom-tools" title="Permanent link">#</a></h2>
 <p>You can define your own command-line tools that the LLM can use. These are configured via the <code>customTools</code> key in your <code>config.json</code>.</p>
 <p>The <code>customTools</code> value is an object where each key is the name of your tool. Each tool definition has the following properties:</p>
 <ul>
 <li><code>description</code>: A clear description of what the tool does. This is crucial for the LLM to decide when to use it.</li>
 <li><code>command</code>: An string representing the command and its static arguments.</li>
+<li><code>parallelSafe</code>: Set to <code>true</code> only if a call of this tool can run at the same time as parallel-safe calls next to it in the same model response. Defaults to <code>false</code> (runs alone).</li>
 <li><code>schema</code>: An object that defines the parameters the LLM can provide.<ul>
 <li><code>properties</code>: An object where each key is an argument name.</li>
 <li><code>required</code>: An array of required argument names.</li>
@@ -2398,7 +2477,7 @@ interpolation (<code>${env:...}</code>, <code>${file:...}</code>, <code>${cmd:..
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:03:35 UTC">December 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 20:46:50 UTC">December 22, 2026</span>
   </span>
 
     

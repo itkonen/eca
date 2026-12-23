@@ -274,6 +274,12 @@
       "markdownDescription": "Timeout in seconds to wait without receiving data before considering a LLM stream stalled. Keepalive pings don't count as data.",
       "default": 300
     },
+    "responseHeadersTimeoutSeconds": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Seconds to wait for response headers on each streaming LLM request. Set 0 to disable. Does not limit the stream itself.",
+      "default": 900
+    },
     "connectTimeoutSeconds": {
       "type": "integer",
       "description": "Timeout in seconds to establish outgoing HTTP connections (e.g. to LLM providers). Set 0 to disable. Read from file-based config only (like network settings), not initializationOptions.",
@@ -312,10 +318,9 @@
     },
     "autoCompactMaxPerTurn": {
       "type": "integer",
-      "description": "Maximum number of auto-compactions in a single turn. Each compaction sends the whole context to the LLM, so this stops a turn that keeps refilling the context from compacting without end. When reached, a context overflow is shown as an error instead.",
-      "markdownDescription": "Maximum number of auto-compactions in a single turn. Each compaction sends the whole context to the LLM, so this stops a turn that keeps refilling the context from compacting without end. When reached, a context overflow is shown as an error instead.",
-      "minimum": 1,
-      "default": 3
+      "description": "Maximum number of auto-compactions per turn. Unlimited by default. Once the turn reaches this limit, ECA shows a context overflow as an error instead of compacting again.",
+      "markdownDescription": "Maximum number of auto-compactions per turn. Unlimited by default. Once the turn reaches this limit, ECA shows a context overflow as an error instead of compacting again.",
+      "minimum": 1
     },
     "includeParentAgentsFiles": {
       "type": "boolean",
@@ -894,13 +899,24 @@
           "markdownDescription": "Custom end tag for thinking/reasoning blocks in model responses."
         },
         "httpClient": {
-          "type": "string",
-          "description": "HTTP client implementation to use.",
-          "markdownDescription": "HTTP client implementation to use.",
-          "enum": [
-            "jdk",
-            "okhttp"
-          ]
+          "type": "object",
+          "description": "HTTP client options for this provider.",
+          "markdownDescription": "HTTP client options for this provider.",
+          "properties": {
+            "version": {
+              "type": "string",
+              "enum": ["http-1.1", "http-2"]
+            },
+            "connect-timeout": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Connection timeout in milliseconds."
+            },
+            "redirect-policy": {
+              "type": "string",
+              "enum": ["never", "normal", "always"]
+            }
+          }
         },
         "extraHeaders": {
           "type": "object",
@@ -997,6 +1013,11 @@
           "description": "Maximum total delay before retrying a provider rate limit, including ECA's one-second safety buffer. The delay is derived from retry-after or provider-specific reset data and defaults to a 60-second cap. When the total delay exceeds the cap, ECA gives up retrying and surfaces the reset time in the error.",
           "markdownDescription": "Maximum total delay before retrying a provider rate limit, including ECA's one-second safety buffer. The delay is derived from `retry-after` or provider-specific reset data and defaults to a 60-second cap. When the total delay exceeds the cap, ECA gives up retrying and surfaces the reset time in the error."
         },
+        "responseHeadersTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Overrides the global responseHeadersTimeoutSeconds for this provider. Set 0 to disable."
+        },
         "streamIdleTimeoutSeconds": {
           "type": "integer",
           "description": "Overrides the global streamIdleTimeoutSeconds for this provider.",
@@ -1083,6 +1104,12 @@
           "type": "boolean",
           "description": "Whether this model accepts image input (vision). Useful for custom/local models models.dev doesn't know about.",
           "markdownDescription": "Whether this model accepts image input (vision). Useful for custom/local models models.dev doesn't know about.",
+          "default": false
+        },
+        "imageOutput": {
+          "type": "boolean",
+          "description": "Whether this model outputs images itself (e.g. Gemini image models): openai-chat providers are asked for them (modalities), without an output token limit, and the chat shows them. Useful for models models.dev doesn't know about.",
+          "markdownDescription": "Whether this model outputs images itself (e.g. Gemini image models): `openai-chat` providers are asked for them (`modalities`), without an output token limit, and the chat shows them. Useful for models models.dev doesn't know about.",
           "default": false
         },
         "limit": {
@@ -1394,6 +1421,12 @@
           "description": "Command template with {{argument_name}} placeholders.",
           "markdownDescription": "Command template with {{argument_name}} placeholders."
         },
+        "parallelSafe": {
+          "type": "boolean",
+          "default": false,
+          "description": "Let calls of this tool run at the same time as parallel-safe calls next to them in the same model response. By default each call runs alone.",
+          "markdownDescription": "Let calls of this tool run at the same time as parallel-safe calls next to them in the same model response. By default each call runs alone."
+        },
         "schema": {
           "type": "object",
           "description": "Schema defining the tool's parameters.",
@@ -1695,6 +1728,12 @@
           "markdownDescription": "Whether this MCP server is disabled.",
           "default": false
         },
+        "parallelSafe": {
+          "type": "boolean",
+          "default": false,
+          "description": "Let calls of every tool of this server run at the same time as parallel-safe calls next to them in the same model response. By default only tools with readOnlyHint set to true do.",
+          "markdownDescription": "Let calls of every tool of this server run at the same time as parallel-safe calls next to them in the same model response. By default only tools with `readOnlyHint` set to `true` do."
+        },
         "headers": {
           "type": "object",
           "description": "Custom HTTP headers to include in requests to this MCP server. If an Authorization header is set, OAuth is skipped entirely.",
@@ -1724,6 +1763,14 @@
           "type": "string",
           "description": "Override the client_name sent during OAuth Dynamic Client Registration. Required for servers that allowlist clients by name (e.g. Figma). Defaults to 'ECA (Editor Code Assistant)' when not set. When set, Dynamic Client Registration is used even if the server supports Client ID Metadata Documents (CIMD).",
           "markdownDescription": "Override the `client_name` sent during OAuth Dynamic Client Registration. Required for servers that allowlist clients by name (e.g. Figma). Defaults to `ECA (Editor Code Assistant)` when not set. When set, Dynamic Client Registration is used even if the server supports Client ID Metadata Documents (CIMD)."
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "OAuth scopes to request when signing in to this server, exactly as listed, instead of the ones the server asks for. Include offline_access if the provider needs it to issue refresh tokens. Changing them requires signing in again.",
+          "markdownDescription": "OAuth scopes to request when signing in to this server, exactly as listed, instead of the ones the server asks for. Include `offline_access` if the provider needs it to issue refresh tokens. Changing them requires signing in again."
         },
         "authScope": {
           "type": "string",
